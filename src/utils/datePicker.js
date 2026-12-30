@@ -1,0 +1,20 @@
+export function openDatePicker(input) {
+  if (!input) return;
+
+  if (typeof input.showPicker === "function") {
+    try {
+      input.showPicker();
+      return;
+    } catch (error) {
+      if (!(error instanceof DOMException)) throw error;
+    }
+  }
+
+}
+
+export function getLocalDateInputValue(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
+  return `${year}-${month}-${day}`;
+}
